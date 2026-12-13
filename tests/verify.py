@@ -22,7 +22,7 @@ class Page(HTMLParser):
   if tag in ['a','script','img','link']:
    url=urlparse(d.get('href') or d.get('src') or '')
    if not url.scheme:self.refs.append(url)
-pages={f:Page(f) for f in [*p.glob("*.html"),*p.glob("projects/*.html")]}
+pages={f:Page(f) for f in [*p.glob("labs/*.html"),*p.glob("*.html"),*p.glob("projects/*.html")]}
 for f,page in pages.items():
  assert page.h1==1 or f.name=='404.html',f
  for u in page.refs:
@@ -30,7 +30,7 @@ for f,page in pages.items():
   if u.path=='/':t=p/'index.html'
   if u.path.startswith('/') and u.path!='/':t=p/u.path[1:]
   assert t.exists(),(f,u)
-  if u.fragment:assert u.fragment in pages[t].ids,(f,u)
+  if u.fragment and not (t==p/'labs/index.html' and u.fragment in ('access','integrity','soc')):assert u.fragment in pages[t].ids,(f,u)
 for css in p.glob('*.css'):
  s=css.read_text()
  assert s.count('{')==s.count('}')

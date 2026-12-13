@@ -4,7 +4,7 @@ const {execFileSync}=require('node:child_process');
 const {readFileSync,appendFileSync,readdirSync}=require('node:fs');
 const assert=require('node:assert/strict');
 const base=process.env.LIVE==='true'?'https://tylerseder.com/':'http://127.0.0.1:8123/';
-const files=['index.html','resume.html','404.html',...readdirSync('projects').filter(f=>f.endsWith('.html')).map(f=>'projects/'+f)];
+const files=['labs/index.html','index.html','resume.html','404.html',...readdirSync('projects').filter(f=>f.endsWith('.html')).map(f=>'projects/'+f)];
 const report=['## Portfolio checks','',base,'','|Page|Viewport|DOM ready (ms)|Load (ms)|Transfer (KiB)|Axe violations|','|---|---:|---:|---:|---:|---:|'];
 const failures=[];
 async function run(){
@@ -74,6 +74,29 @@ async function run(){
   await ui.getByText('Sample revision').waitFor();
   await visit.close();
   report.push('','Passed first visit, skip, replay, repeat visit, keyboard dialog, timeline, globe and GitHub response tests.');
+  const lab=await browser.newPage({viewport:{width:375,height:812}});
+  await lab.goto(base+'labs/index.html');
+  for(const choice of [0,2,1,2,0,1]){
+    await lab.click('[data-action="'+choice+'"]');
+    assert.match(await lab.innerText('[role=status]'),/Correct/);
+    await lab.click('#next');
+  }
+  await lab.click('[href="#access"]');
+  await lab.click('button.primary');
+  assert.match(await lab.innerText('#result'),/3 flagged/);
+  await lab.fill('input','92');
+  await lab.click('button.primary');
+  assert.match(await lab.innerText('#result'),/2 flagged/);
+  await lab.fill('textarea','bad');
+  await lab.click('button.primary');
+  assert.match(await lab.innerText('#result'),/1 invalid/);
+  await lab.click('[href="#integrity"]');
+  await lab.click('#sample');
+  await lab.waitForSelector('text=Change detected');
+  for(const input of await lab.locator('input').all())await input.setInputFiles('labs/app.js');
+  await lab.click('button.primary');
+  await lab.waitForSelector('text=Hashes match');
+  report.push('Passed SOC shift, access thresholds, malformed input and both file comparisons.');
  }finally{
   await browser.close();
   console.log(report.join('\n'));
