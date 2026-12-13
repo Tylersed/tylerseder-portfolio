@@ -148,8 +148,8 @@
   function results(){
     stage.innerHTML='<div class="scores" aria-live="polite"></div><div class="meter"><i></i></div><p></p>';
     switches(['Team','My contribution'],i=>{
-      const data=i?[[115,'Flags captured'],[49675,'Points earned'],[93.5,'% of team flags']]:[[192,'Team rank'],[123,'Flags captured'],[56775,'Total points']];
-      q('.scores').innerHTML=data.map(([n,key])=>'<div><strong data-number="'+n+'">'+n.toLocaleString('en-US')+'</strong><small>'+key+'</small></div>').join('');
+      const data=i?[[115,'Flags captured'],[49675,'Points earned'],[93.5,'Share of team flags']]:[[192,'Team rank'],[123,'Flags captured'],[56775,'Total points']];
+      q('.scores').innerHTML=data.map(([n,key])=>'<div><strong><span data-number="'+n+'">'+n.toLocaleString('en-US')+'</span>'+(key==='Share of team flags'?'%':'')+'</strong><small>'+key+'</small></div>').join('');
       q('.meter i').style.width=(i?115/123:1-192/6743)*100+'%';
       q('p').textContent=i?'I captured 115 of the team’s 123 flags.':'Obsidian Sentinel finished ahead of 6,551 of 6,743 teams.';
       if(window.countUp)window.countUp(q('.scores'));
