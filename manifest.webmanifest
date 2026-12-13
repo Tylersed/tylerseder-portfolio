@@ -3,7 +3,8 @@
   "short_name": "Tyler Seder",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f6f0f8",
-  "theme_color": "#f6f0f8",
+  "background_color": "#04090f",
+  "theme_color": "#04090f",
   "description": "Portfolio of Tyler Seder, Technology Experience Architect and cybersecurity graduate."
 }
+

@@ -1,24 +1,27 @@
 <!doctype html>
-<html lang="en" data-theme="nova">
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f0f8">
-  <meta name="description" content="Résumé for Tyler Seder, Technology Experience Architect.">
-  <title>Tyler Seder — Résumé</title>
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="resume.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Résumé — Tyler Seder</title>
+<meta name="description" content="Experience, projects and qualifications for Tyler Seder, Technology Experience Architect.">
+<meta name="theme-color" content="#04090f">
+<link rel="canonical" href="https://tylerseder.com/resume.html">
+<meta property="og:title" content="Résumé — Tyler Seder">
+<meta property="og:description" content="Experience, projects and qualifications for Tyler Seder, Technology Experience Architect.">
+<meta property="og:image" content="https://tylerseder.com/assets/summit.webp">
+<meta property="og:url" content="https://tylerseder.com/resume.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="resume.css?v=2">
+<script defer src="script.js?v=2"></script>
 </head>
 <body>
-  <header class="resume-toolbar">
-    <a href="index.html">← Back to portfolio</a>
-    <div class="toolbar-actions"><button type="button" data-resume-theme>Theme: Nova</button><button type="button" onclick="window.print()">Print / Save PDF</button></div>
-  </header>
-
-  <main class="resume-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap bar small"><a class="brand" href="index.html" aria-label="Tyler Seder home"><svg aria-hidden="true" viewBox="0 0 79 40" fill="currentColor"><path d="M4 2H44L36 10H26L19 38H9L16 10H0Z M48 2H79L71 10H51L45 16H67L69 21L52 38H21L29 30H49L55 24H33L31 19Z"/></svg></a><a class="return" href="index.html">← Portfolio</a><button class="talk" onclick="window.print()">Print / Save PDF</button></header><main id="main" class="resume-page">
     <section class="resume-heading">
       <div>
         <p class="eyebrow">Technology Experience Architect</p>
@@ -61,7 +64,7 @@
         </section>
 
         <section>
-          <h2>Selected Projects</h2>
+          <h2>Selected Projects</h2><article><h3>Peachtree Booking Desk</h3><p>Built a scheduling platform for room reservations, training registration, waitlists, reminders and attendance tracking.</p></article>
           <article><h3>My Peachtree Portal</h3><p>Designed and deployed a centralized advisor resource portal with internal links, notices, directories, support tools, resource content, responsive layouts, and administrative controls.</p></article>
           <article><h3>Microsoft 365 Operations</h3><p>Administered Exchange Online, shared mailboxes, calendars, distribution groups, contacts, authentication, email security, DNS records, and staff workflows.</p></article>
           <article><h3>Security + Infrastructure Labs</h3><p>Hands-on work with pfSense, Snort, OpenVAS, Nmap, VPNs, Active Directory, firewall policy, network defense, logging, and incident response concepts.</p></article>
@@ -103,8 +106,4 @@
       </aside>
     </div>
   </main>
-<script>
-(()=>{const themes=['nova','orchid','ember'];const root=document.documentElement;let theme='nova';try{theme=localStorage.getItem('tyler-theme')||theme}catch{}if(!themes.includes(theme))theme='nova';const button=document.querySelector('[data-resume-theme]');const apply=()=>{root.dataset.theme=theme;if(button)button.textContent='Theme: '+theme[0].toUpperCase()+theme.slice(1);try{localStorage.setItem('tyler-theme',theme)}catch{}};apply();button?.addEventListener('click',()=>{theme=themes[(themes.indexOf(theme)+1)%themes.length];apply();});})();
-</script>
-</body>
-</html>
+</body></html>
