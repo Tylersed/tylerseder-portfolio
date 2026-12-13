@@ -14,3 +14,11 @@ Run `python3 -m http.server 8080` from the repository root and open http://local
 - `resume.html` and `resume.css` provide the résumé and browser print layout. Update `Tyler-Seder-Resume.pdf` alongside the web version.
 - `assets/` includes the existing portrait and new optimized WebP illustrations. The generated technology, landscape and automotive scenes are editorial artwork.
 - Keep public page paths, the sitemap, canonical URLs and CNAME aligned when publishing updates. No private keys or API tokens are required.
+
+## Version 3
+
+The introduction plays once per browser profile. Use Replay intro in the footer to see it again. Motion preferences are remembered locally. Ambient audio is generated on demand and stops on page hide. The portfolio has no visitor analytics or advertising scripts.
+
+Activity panels load public language totals and up to 100 recent default-branch commits only when selected. They contact GitHub directly without credentials or a referrer, with a 15-minute session cache. The public source links remain available if GitHub rate limits requests. The gallery uses labeled AI illustrations. Case-study screenshots come from the public sample apps.
+
+The browser audit covers desktop and phone layouts. GitHub Actions runs the link checker, component suite and headless browser audit on pull requests, pushes to main and successful Pages deployments. The deployment check compares the served HTML to the commit. Review the Actions summary for page load measurements and axe results.

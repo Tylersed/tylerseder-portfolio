@@ -9,24 +9,66 @@
 <link rel="canonical" href="https://tylerseder.com/">
 <meta property="og:title" content="Tyler Seder — Technology Experience Architect">
 <meta property="og:description" content="Georgia-based technology architect working across cybersecurity, infrastructure and internal software. Explore my work and competitive cybersecurity results.">
-<meta property="og:image" content="https://tylerseder.com/assets/summit.webp">
+<meta property="og:image" content="https://tylerseder.com/assets/share.jpg">
 <meta property="og:url" content="https://tylerseder.com/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 
-<script defer src="script.js?v=3"></script>
+<script defer src="script.js?v=4"></script>
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tyler Seder, Technology Experience Architect, with a luminous ring over the mountains">
+<meta name="twitter:image" content="https://tylerseder.com/assets/share.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "@id": "https://tylerseder.com/#tyler", "name": "Tyler Seder", "url": "https://tylerseder.com/", "jobTitle": "Technology Experience Architect", "worksFor": {"@type": "Organization", "name": "Peachtree Town & Country"}, "image": "https://tylerseder.com/assets/tyler-hero-poster.webp", "alumniOf": {"@type": "CollegeOrUniversity", "name": "Lanier Technical College"}, "knowsAbout": ["Cybersecurity", "Networking", "Microsoft 365", "Cloud infrastructure", "Web development"], "sameAs": ["https://github.com/Tylersed", "https://www.linkedin.com/in/tyler-seder-99096a292"]}</script>
+<link rel="stylesheet" href="experience.css?v=4">
+<script src="experience.js?v=4" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<dialog id="premiere" aria-label="Tyler Seder introduction">
+<div class="eclipse"><div class="halo"></div>
+<svg class="titanium" aria-hidden="true" viewBox="-4 -6 88 52">
+ <defs><linearGradient id="alloy" x1="0" y1="0" x2=".32" y2="1"><stop stop-color="#375270"/><stop offset=".22" stop-color="#e7f8ff"/><stop offset=".42" stop-color="#7996ac"/><stop offset=".55" stop-color="#1c344a"/><stop offset=".89" stop-color="#d0f0ff"/><stop offset="1" stop-color="#6b92ba"/></linearGradient>
+ <linearGradient id="shine"><stop stop-color="white" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <clipPath id="letters"><path d="M4 2H44L36 10H26L19 38H9L16 10H0Z M48 2H79L71 10H51L45 16H67L69 21L52 38H21L29 30H49L55 24H33L31 19Z"/></clipPath></defs>
+ <path transform="translate(.9 1.2)" fill="#274057" stroke="#648ca7" stroke-width=".28" d="M4 2H44L36 10H26L19 38H9L16 10H0Z M48 2H79L71 10H51L45 16H67L69 21L52 38H21L29 30H49L55 24H33L31 19Z"/>
+ <path d="M4 2H44L36 10H26L19 38H9L16 10H0Z M48 2H79L71 10H51L45 16H67L69 21L52 38H21L29 30H49L55 24H33L31 19Z" fill="url(#alloy)" stroke="#c9ecff" stroke-width=".24"/>
+ <g clip-path="url(#letters)"><path class="sweep" d="M0 0h20v40H0Z" fill="url(#shine)"/></g>
+</svg></div>
+<button autofocus>Skip intro <span aria-hidden="true">→</span></button></dialog>
+<script>
+try{
+ if(!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches && localStorage.getItem('motion')!=='paused' && !localStorage.getItem('ts-intro-v3') && !(document.referrer && new URL(document.referrer).origin===location.origin)){
+  const d=document.getElementById('premiere');
+  d.showModal();
+  const exit=()=>{if(d.open)d.close()};
+  d.querySelector('button').onclick=exit;
+  setTimeout(exit,2060);
+  localStorage.setItem('ts-intro-v3','seen');
+ }
+}catch{}
+</script>
 <header id="top">
  <div class="wrap bar"><a class="brand" href="#overview" aria-label="Tyler Seder home"><svg aria-hidden="true" viewBox="0 0 79 40" fill="currentColor"><path d="M4 2H44L36 10H26L19 38H9L16 10H0Z M48 2H79L71 10H51L45 16H67L69 21L52 38H21L29 30H49L55 24H33L31 19Z"/></svg></a>
- <nav id="navigation" aria-label="Primary"><a href="#overview">Home</a><a href="#projects">Work</a><a href="#systems">Expertise</a><a href="#experience">About</a></nav>
- <a class="talk" href="#contact">Let’s talk <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+ <nav id="navigation" aria-label="Primary"><a href="#overview">Home</a><a href="#projects">Work</a><a href="#code">GitHub</a><a href="#systems">Expertise</a><a href="#experience">About</a></nav>
+ <button class="quick" data-open="overview-panel" aria-haspopup="dialog">Quick overview</button><a class="talk" href="#contact">Let’s talk <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
  <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4l16 16M4 20 20 4"/></svg></button></div>
 </header>
+<dialog id="overview-panel" aria-labelledby="summary-title">
+<form method="dialog"><button aria-label="Close overview" autofocus>×</button></form>
+<div class="label kicker">Quick overview</div>
+<h2 id="summary-title">Tyler Seder<span>.</span></h2>
+<p>Technology Experience Architect · Alpharetta, GA</p>
+<dl>
+<div><dt>Current role</dt><dd>I lead internal IT and security at Peachtree Town &amp; Country. I joined in 2025 and became Technology Experience Architect in January 2026.</dd></div>
+<div><dt>Technical focus</dt><dd>Microsoft 365, Entra ID, Azure, networking, Python and JavaScript.</dd></div>
+<div><dt>Selected work</dt><dd><a href="projects/booking-desk.html">Booking Desk ↗</a> · <a href="projects/security-lab.html">SOC simulator ↗</a></dd></div>
+<div><dt>Credentials</dt><dd>Cybersecurity AAS, Lanier Technical College · 3.71 GPA<br>TestOut Ethical Hacker Pro</dd></div>
+<div><dt>Competition</dt><dd><a href="projects/cyber-apocalypse-2026.html">Top 3% worldwide ↗</a> · Captain of a two-person team, 192nd of 6,743 at Hack The Box Cyber Apocalypse 2026.</dd></div>
+</dl>
+<div class="actions"><a download class="btn primary" href="Tyler-Seder-Resume.pdf">Download résumé ↓</a><a class="btn" href="mailto:tylerseder12@gmail.com">Email me ↗</a></div></dialog>
 <main id="main">
 <section class="hero" id="overview" aria-labelledby="title">
  <div class="landscape"><img src="assets/summit.webp" fetchpriority="high" alt="" width="1774" height="887"></div>
@@ -40,7 +82,7 @@
  </div>
  <div class="wrap base">
   <a class="scroll label" href="#highlights"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 9a7 7 0 0 1 14 0v6a7 7 0 0 1-14 0ZM12 7v4"/></svg> Scroll to explore</a>
-  <div class="social"><button class="motion" aria-pressed="false">Pause motion</button><a href="https://github.com/Tylersed" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.5 11.5 0 0 0-3.64 22.4c.57.1.78-.25.78-.55v-2.13c-3.2.7-3.87-1.35-3.87-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.02 1.75 2.68 1.24 3.34.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.27-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.16 1.18a11 11 0 0 1 5.76 0C17.08 5.28 18.04 5.6 18.04 5.6c.63 1.58.23 2.75.11 3.04a4.44 4.44 0 0 1 1.19 3.08c0 4.42-2.7 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.13c0 .3.21.66.79.55A11.5 11.5 0 0 0 12 .8"/></svg></a>
+  <div class="social"><button class="sound" aria-label="Ambient sound" aria-pressed="false" title="Play ambient sound"><i></i><i></i><i></i><i></i><i></i><span>Sound off</span></button><button class="motion" aria-pressed="false">Pause motion</button><a href="https://github.com/Tylersed" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.5 11.5 0 0 0-3.64 22.4c.57.1.78-.25.78-.55v-2.13c-3.2.7-3.87-1.35-3.87-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.02 1.75 2.68 1.24 3.34.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.27-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.16 1.18a11 11 0 0 1 5.76 0C17.08 5.28 18.04 5.6 18.04 5.6c.63 1.58.23 2.75.11 3.04a4.44 4.44 0 0 1 1.19 3.08c0 4.42-2.7 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.13c0 .3.21.66.79.55A11.5 11.5 0 0 0 12 .8"/></svg></a>
 <a href="https://www.linkedin.com/in/tyler-seder-99096a292" aria-label="LinkedIn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2ZM5 9h3v10H5zM8.4 5.9a1.9 1.9 0 1 1-3.8 0 1.9 1.9 0 0 1 3.8 0ZM10.5 9h3v1.4c.5-.9 1.5-1.7 3-1.7 3 0 3.6 2 3.6 4.7V19H17v-5c0-1.1 0-2.5-1.6-2.5s-1.8 1.2-1.8 2.5v5h-3.1z"/></svg></a>
 <a href="mailto:tylerseder12@gmail.com" aria-label="Email Tyler"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20v14H2zM2 5l10 8L22 5"/></svg></a></div>
  </div>
@@ -48,33 +90,42 @@
 <section id="highlights" aria-label="Competition and academic results"><div class="wrap numbers"><a href="projects/cyber-apocalypse-2026.html"><strong>Top <span data-number="3">3</span>%</strong><small>Worldwide CTF finish</small></a><a href="projects/cyber-apocalypse-2026.html"><strong><span data-number="192">192</span>nd</strong><small>Out of 6,743 teams</small></a><a href="projects/cyber-apocalypse-2026.html"><strong><span data-number="115">115</span></strong><small>Individual flags</small></a><a href="#education"><strong><span data-number="3.71">3.71</span></strong><small>Cybersecurity GPA</small></a></div></section>
 <section class="wrap chapter" id="projects">
  <span id="work"></span><div class="label kicker">01 / Portfolio</div>
- <div class="section-title"><h2 class="reveal">Selected work<span>.</span></h2><a class="link" href="https://github.com/Tylersed">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+ <div class="section-title"><h2 class="reveal">Selected work<span>.</span></h2><a class="link" href="#code">View code <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
  <div class="projects"><article class="project reveal" id="booking-desk">
 <a class="story-link" href="projects/booking-desk.html">
 <div class="project-title"><div><span class="label">Product design · Development</span><h3>Peachtree Booking Desk</h3></div><span class="arrow"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span></div>
-<div class="media"><div class="device m0" aria-hidden="true"><div class="screen"><div class="mock-bar">◈　 BOOKING DESK <span>Rooms　　 Training　　 ☰</span></div><div class="mock-title">September 2026 <small>‹　 ›</small></div><div class="calendar"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span></span><span></span><span>1</span><span>2</span><span>3<em>Sales meeting</em></span><span>4</span><span>5</span><span>6</span><span>7<em>Onboarding</em></span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15<em>Workshop</em></span><span>16</span><span>17<em>Team lunch</em></span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24<em>Training</em></span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span></span><span></span><span></span></div></div></div></div></a>
+<div class="media scene-0"><div class="device m0" aria-hidden="true"><div class="screen"><div class="mock-bar">◈　 BOOKING DESK <span>Rooms　　 Training　　 ☰</span></div><div class="mock-title">September 2026 <small>‹　 ›</small></div><div class="calendar"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span></span><span></span><span>1</span><span>2</span><span>3<em>Sales meeting</em></span><span>4</span><span>5</span><span>6</span><span>7<em>Onboarding</em></span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15<em>Workshop</em></span><span>16</span><span>17<em>Team lunch</em></span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24<em>Training</em></span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span></span><span></span><span></span></div></div></div></div></a>
 <p>Staff can publish training, track attendance and manage a waitlist. Advisors can see what’s open and reserve a seat.</p><a class="link demo-link" href="projects/booking-desk.html#demo">Try the calendar <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a></article><article class="project reveal" id="peachtree-portal">
 <a class="story-link" href="projects/peachtree-portal.html">
 <div class="project-title"><div><span class="label">Internal platform · UX</span><h3>My Peachtree Portal</h3></div><span class="arrow"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span></div>
-<div class="media"><div class="device m1" aria-hidden="true"><div class="screen"><div class="mock-bar">PTC　 |　 ADVISOR PORTAL <span>Directory　　 Support　　 ☰</span></div><div class="welcome">Good morning.<small>Find a resource or get in touch with your team.</small></div><div class="tiles"><span><b>▤</b>Agreements</span><span><b>◈</b>Brokerage</span><span><b>◇</b>Marketing</span><span><b>◷</b>Training</span><span><b>◫</b>Directory</span><span><b>✧</b>Support</span></div></div></div></div></a>
+<div class="media scene-1"><div class="device m1" aria-hidden="true"><div class="screen"><div class="mock-bar">PTC　 |　 ADVISOR PORTAL <span>Directory　　 Support　　 ☰</span></div><div class="welcome">Good morning.<small>Find a resource or get in touch with your team.</small></div><div class="tiles"><span><b>▤</b>Agreements</span><span><b>◈</b>Brokerage</span><span><b>◇</b>Marketing</span><span><b>◷</b>Training</span><span><b>◫</b>Directory</span><span><b>✧</b>Support</span></div></div></div></div></a>
 <p>A single starting point for advisors to find a contract, reach a colleague or get help from their phone.</p><a class="link demo-link" href="projects/peachtree-portal.html#demo">Search the portal <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a></article><article class="project reveal" id="ctf">
 <a class="story-link" href="projects/cyber-apocalypse-2026.html">
 <div class="project-title"><div><span class="label">Hack The Box · Cyber Apocalypse 2026</span><h3>The Salt Crown</h3></div><span class="arrow"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span></div>
-<div class="media"><img loading="lazy" src="assets/art-3.webp" width="764" height="508" alt=""></div></a>
+<div class="media scene-5"><img loading="lazy" src="assets/art-3.webp" width="764" height="508" alt=""></div></a>
 <p>I captained a two-person team in my first capture the flag competition. We placed 192nd out of 6,743 teams, in the top 3% worldwide.</p><a class="link demo-link" href="projects/cyber-apocalypse-2026.html#demo">See the results <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a></article><article class="project reveal" id="security-lab">
 <a class="story-link" href="projects/security-lab.html">
 <div class="project-title"><div><span class="label">Cybersecurity · Python</span><h3>Security &amp; Automation Lab</h3></div><span class="arrow"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span></div>
-<div class="media"><img loading="lazy" src="assets/art-2.webp" width="764" height="508" alt=""></div></a>
+<div class="media scene-4"><img loading="lazy" src="assets/art-2.webp" width="764" height="508" alt=""></div></a>
 <p>I built a simulator for investigating alerts, reviewing logs and keeping a clear record of incident decisions.</p><a class="link demo-link" href="projects/security-lab.html#demo">Triage an alert <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a></article><article class="project reveal" id="microsoft-365">
 <a class="story-link" href="projects/microsoft-365.html">
 <div class="project-title"><div><span class="label">Identity · Cloud</span><h3>Microsoft 365 Operations</h3></div><span class="arrow"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span></div>
-<div class="media"><img loading="lazy" src="assets/art-0.webp" width="764" height="508" alt=""></div></a>
+<div class="media scene-2"><img loading="lazy" src="assets/art-0.webp" width="764" height="508" alt=""></div></a>
 <p>I manage the accounts, shared calendars and email people rely on from their first day through their last.</p><a class="link demo-link" href="projects/microsoft-365.html#demo">Explore access <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a></article><article class="project reveal" id="infrastructure">
 <a class="story-link" href="projects/infrastructure.html">
 <div class="project-title"><div><span class="label">Networking · Resilience</span><h3>Office Infrastructure</h3></div><span class="arrow"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span></div>
-<div class="media"><img loading="lazy" src="assets/art-1.webp" width="764" height="508" alt=""></div></a>
+<div class="media scene-3"><img loading="lazy" src="assets/art-1.webp" width="764" height="508" alt=""></div></a>
 <p>I coordinate internet providers, wireless access and failover so the office can stay connected through an outage.</p><a class="link demo-link" href="projects/infrastructure.html#demo">Test failover <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a></article></div>
 </section>
+<section id="code" class="wrap chapter" aria-labelledby="code-title">
+<div class="label kicker">GitHub / Public work</div><div class="section-title"><h2 id="code-title">Inside the code<span>.</span></h2><a class="link" href="https://github.com/Tylersed">Profile ↗</a></div>
+<div class="repos"><article data-repo="tylerseder-portfolio">
+<div class="repo-art"><img loading="lazy" alt="" src="assets/share.jpg"></div>
+<div class="repo-content"><h3>Portfolio</h3><p>A static site with a 3D skills map, project demos and browser tests.</p><div class="repo-actions"><a href="https://github.com/Tylersed/tylerseder-portfolio">Source code ↗</a><button aria-expanded="false" aria-controls="tylerseder-portfolio-info">Activity +</button></div>
+<div class="repo-info" id="tylerseder-portfolio-info" hidden><div class="languages"></div><div class="activity"></div><div class="commits"></div></div></div></article><article data-repo="soc-ops-simulator">
+<div class="repo-art"><img loading="lazy" alt="" src="assets/demo-5.jpg"></div>
+<div class="repo-content"><h3>SOC Ops Simulator</h3><p>A practice environment for triaging alerts, comparing logs and building an incident timeline.</p><div class="repo-actions"><a href="https://github.com/Tylersed/soc-ops-simulator">Source code ↗</a><button aria-expanded="false" aria-controls="soc-ops-simulator-info">Activity +</button></div>
+<div class="repo-info" id="soc-ops-simulator-info" hidden><div class="languages"></div><div class="activity"></div><div class="commits"></div></div></div></article></div><p class="repo-status" role="status">Showing selected public repositories. Open Activity for languages and recent commits.</p></section>
 <section id="systems" class="band">
  <div class="wrap chapter expertise">
   <div><div class="label kicker">02 / Expertise</div><h2 class="reveal">My toolkit<span>.</span></h2>
@@ -96,10 +147,7 @@
   <p>I started in support. When advisors kept asking where to find the same forms and tools, I built a portal that put them in one place. That’s still how I approach my work. I listen for the problem that keeps coming back and build a better way through it.</p>
   <a href="resume.html" class="link">View my résumé <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
  </div>
- <div class="history" id="education">
-  <article><div class="label">Jan 2026 — Present</div><h3>Technology Experience Architect</h3><p>Peachtree Town &amp; Country</p></article>
-  <article><div class="label">Sep 2025 — Jan 2026</div><h3>Technology Experience Specialist</h3><p>Peachtree Town &amp; Country</p></article>
-  <article><div class="label">Summer 2026</div><h3>AAS in Cybersecurity</h3><p>Lanier Technical College · 3.71 GPA</p></article>
+ <div class="career"><h3>Career timeline</h3><details class="milestone" open><summary><span class="label">Jan 2026 — Present</span><span>Technology Experience Architect<small>Peachtree Town &amp; Country</small></span></summary><div><p>I lead internal IT and security across identity, devices, networking and cloud applications. I also develop the portal and booking tools that advisors use.</p><a class="link" href="projects/booking-desk.html">Explore Booking Desk ↗</a></div></details><details class="milestone" ><summary><span class="label">Sep 2025 — Jan 2026</span><span>Technology Experience Specialist<small>Peachtree Town &amp; Country</small></span></summary><div><p>I supported new advisors, configured accounts and documented onboarding. Recurring support questions shaped the first version of our advisor portal.</p><a class="link" href="projects/peachtree-portal.html">Explore the portal ↗</a></div></details><details class="milestone" ><summary><span class="label">Dec 2024 — Nov 2025</span><span>Food Server<small>Marlow’s Tavern</small></span></summary><div><p>I handled orders and payments while coordinating with the kitchen. That experience shaped how I explain issues, set expectations and follow up with people today.</p></div></details><details class="milestone" ><summary><span class="label">Dec 2023 — Nov 2024</span><span>Automotive Technician<small>Classic Subaru of Atlanta</small></span></summary><div><p>I progressed from routine maintenance to inspections, component replacement and diagnostics. I still apply the same discipline to IT work, from reproducing a symptom to checking the fix.</p></div></details></div><div class="history" id="education"><article><div class="label">Summer 2026</div><h3>AAS in Cybersecurity</h3><p>Lanier Technical College · 3.71 GPA</p></article>
   <article><div class="label">Certification / 2026</div><h3>Ethical Hacker Pro</h3><p>TestOut</p></article>
  </div>
 </section>
@@ -117,4 +165,4 @@
 <a href="https://www.linkedin.com/in/tyler-seder-99096a292" aria-label="LinkedIn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2ZM5 9h3v10H5zM8.4 5.9a1.9 1.9 0 1 1-3.8 0 1.9 1.9 0 0 1 3.8 0ZM10.5 9h3v1.4c.5-.9 1.5-1.7 3-1.7 3 0 3.6 2 3.6 4.7V19H17v-5c0-1.1 0-2.5-1.6-2.5s-1.8 1.2-1.8 2.5v5h-3.1z"/></svg></a>
 <a href="mailto:tylerseder12@gmail.com" aria-label="Email Tyler"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20v14H2zM2 5l10 8L22 5"/></svg></a></div><a href="#overview" class="link">Back to top <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18m-8-8 8 8 8-8"/></svg></a></div>
 <div class="credit">© 2026 Tyler Seder · Project previews use sample data. Landscape, technology and gallery artwork generated with AI.</div>
- </footer></body></html>
+ <button class="replay">Replay intro</button></footer></body></html>

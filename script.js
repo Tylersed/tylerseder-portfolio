@@ -251,11 +251,18 @@
    return [r*Math.cos(a),y,r*Math.sin(a),i%4];
  });
  const nodes=all(".node");
+ let turn=0, elapsed=0;
  let angle=0, pitch=.3, speed=0, active=0, dragging=false, lastX=0;
  const updateGlobe=renderer(canvas,(ctx,w,h,dt)=>{
-   if(!dragging){angle+=dt*(.11+speed);speed*=Math.exp(-3*dt)}
+   elapsed+=dt;
+   if(!dragging){
+     const shift=turn*(1-Math.exp(-dt*5));
+     turn-=shift;
+     angle+=shift+dt*(.082+speed);
+     speed*=Math.exp(-3*dt);
+   }
    const size=w*.38, mid=w/2, ca=Math.cos(angle),sa=Math.sin(angle),cb=Math.cos(pitch),sb=Math.sin(pitch);
-   const halo=ctx.createRadialGradient(mid,mid,0,mid,mid,w*.5);
+   const halo=ctx.createRadialGradient(mid-size*.4,mid-size*.32,0,mid,mid,w*.5);
    halo.addColorStop(0,'#0d253b');halo.addColorStop(.75,'#12416490');halo.addColorStop(1,'#12416400');
    ctx.fillStyle=halo;ctx.fillRect(0,0,w,h);
    const coords=points.map(([x,y,z,i])=>{
@@ -284,19 +291,43 @@
      if(lit && z>.55){ctx.globalAlpha=.11;ctx.beginPath();ctx.arc(x,y,6,0,2*Math.PI);ctx.fill()}
    }
    ctx.globalAlpha=1;
-   const focus=coords[320+active*61];
-   ctx.beginPath();
-   ctx.moveTo(focus[0],focus[1]);
-   for(let i=0;i<4;i++){
-     const az=angle*.4+i*1.57;
-     ctx.lineTo(focus[0]+Math.cos(az)*size*.25,focus[1]+Math.sin(az)*size*.25);
-     ctx.moveTo(focus[0],focus[1]);
-     const dx=3*Math.cos(az),dy=5*Math.sin(az);
-     if(nodes[i])nodes[i].style.translate=dx+'px '+dy+'px';
+   // Inclined great circles and orbiting light points, sorted by camera depth.
+   for(let i=0;i<3;i++){
+     const rot=i*Math.PI/3+angle*.24, tilt=.25+i*.075;
+     const radius=size*(1.14+i*.06);
+     const arc=(start,end,alpha)=>{
+       ctx.globalAlpha=alpha;ctx.beginPath();ctx.ellipse(mid,mid,radius,radius*tilt,rot,start,end);
+       ctx.lineWidth=1;ctx.strokeStyle='#83d9ff';ctx.stroke();
+     };
+     arc(Math.PI,Math.PI*2,.14);arc(0,Math.PI,.42);
+     const theta=elapsed*(.32+.092*i)+i*2;
+     const x=radius*Math.cos(theta),y=radius*Math.sin(theta)*tilt;
+     ctx.globalAlpha=.68+.3*Math.sin(theta);
+     ctx.shadowBlur=11;ctx.shadowColor='#73d9ff';
+     ctx.fillStyle='#e8fbff';ctx.beginPath();
+     ctx.arc(mid+x*Math.cos(rot)-y*Math.sin(rot),mid+x*Math.sin(rot)+y*Math.cos(rot),2.6+Math.sin(theta),0,Math.PI*2);
+     ctx.fill();ctx.shadowBlur=0;
    }
-   ctx.strokeStyle='#8ddaff75';ctx.stroke();
-   ctx.shadowBlur=12;ctx.shadowColor='#8ddaff';ctx.fillStyle='#fff';
-   ctx.beginPath();ctx.arc(focus[0],focus[1],4,0,2*Math.PI);ctx.fill();ctx.shadowBlur=0;
+   ctx.globalAlpha=1;
+   // Connect the selected discipline to its nearest visible cluster.
+   const links=[[.23,.26],[.81,.385],[.255,.67],[.76,.82]];
+   for(let i=0;i<4;i++){
+     const [u,v]=links[i];
+     let focus=coords[0],best=Infinity;
+     for(let j=i;j<coords.length;j+=4){
+       const [a,b,z]=coords[j];
+       if(z<.62)continue;
+       const dist=(a-w*u)**2+(b-w*v)**2;
+       if(dist<best){focus=coords[j];best=dist}
+     }
+     const [a,b]=focus;
+     ctx.beginPath();ctx.moveTo(u*w,v*h);ctx.lineTo(a,b);
+     ctx.strokeStyle=i===active?'#d6f7ff':'#85c7e94d';ctx.stroke();
+     if(i!==active)continue;
+     ctx.shadowBlur=14;ctx.shadowColor='#b0f2ff';ctx.fillStyle='white';
+     ctx.beginPath();ctx.arc(a,b,4,0,2*Math.PI);ctx.fill();ctx.shadowBlur=0;
+     ctx.beginPath();ctx.arc(a,b,10+2*Math.sin(elapsed*2),0,2*Math.PI);ctx.stroke();
+   }
  });
  function select(i) {
    active=(i+rows.length)%rows.length;
@@ -308,7 +339,7 @@
      const jump=one('#orbit-link');
      jump.href=dest.href;jump.textContent=dest.textContent.trim()+' ↗';
    }
-   if(!shouldReduce()) speed=2.1;
+   if(!shouldReduce())turn+=Math.PI/2;
    updateGlobe();
  }
  nodes.forEach((button,i)=>button.onclick=()=>select(i));
@@ -319,7 +350,7 @@
  });
  all('.orbit-controls button').forEach((b,i)=>b.onclick=()=>select(active+(i?1:-1)));
  canvas.onpointerdown=e=>{
-   dragging=true;lastX=e.clientX;speed=0;canvas.setPointerCapture(e.pointerId);
+   dragging=true;turn=0;lastX=e.clientX;speed=0;canvas.setPointerCapture(e.pointerId);
  };
  canvas.onpointermove=e=>{
    if(!dragging)return;
