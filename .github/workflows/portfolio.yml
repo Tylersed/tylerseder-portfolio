@@ -1,0 +1,34 @@
+name: Portfolio checks
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  deployment_status:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    if: github.event_name != 'deployment_status' || (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'github-pages')
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Validate files and demo behavior
+        run: |
+          python3 tests/verify.py
+          for file in *.js; do node --check "$file"; done
+          node --test tests/check.test.js
+      - name: Install browser audit dependencies
+        run: npm install --ignore-scripts --no-save --no-audit --no-fund playwright-core@1.56.1 axe-core@4.11.0
+      - name: Test accessibility and performance
+        env:
+          LIVE: ${{ github.event_name == 'deployment_status' }}
+        run: |
+          if [ "$LIVE" != true ]; then
+            python3 -m http.server 8123 --bind 127.0.0.1 >/dev/null 2>&1 &
+          fi
+          node tests/audit.cjs
