@@ -82,7 +82,56 @@
    }),{threshold:.08});
    all('.reveal').forEach(el=>entrance.observe(el));
  }
+ // Keep the final, readable figures in the HTML for assistive technology.
+ window.countUp=parent=>{
+   if(shouldReduce() || !('IntersectionObserver' in window))return;
+   const watcher=new IntersectionObserver(entries=>entries.forEach(entry=>{
+     if(!entry.isIntersecting)return;
+     const el=entry.target;
+     watcher.unobserve(el);
+     const value=Number(el.dataset.number),start=performance.now();
+     const format=new Intl.NumberFormat('en-US',{maximumFractionDigits:2});
+     const frame=now=>{
+       if(!el.isConnected)return;
+       const progress=shouldReduce()?1:Math.max(0,Math.min((now-start)/1050,1));
+       const raw=value*(1-(1-progress)**3);
+       el.textContent=format.format(Number.isInteger(value)?Math.round(raw):raw);
+       if(progress<1)requestAnimationFrame(frame);
+     };
+     requestAnimationFrame(frame);
+   }),{threshold:.45});
+   parent.querySelectorAll('[data-number]').forEach(n=>watcher.observe(n));
+ };
+ window.countUp(document);
  if(!hero) return;
+ const gallery=all('.gallery-nav button');
+ if(gallery.length){
+   const caption=one('.caption');
+   const stories=[
+     [caption.querySelector('h3').textContent,caption.querySelector('p').textContent],
+     ['Behind the lens','I like photographing cars at dusk. A line of light across a fender can tell you as much about its shape as a full view.'],
+     ['From above','Flying a drone changes what catches my eye. A curve in a road becomes the starting point for a landscape.']
+   ];
+   let slide=0,origin=null;
+   function show(i){
+     slide=(i+stories.length)%stories.length;
+     gallery.forEach((b,j)=>b.setAttribute('aria-pressed',j===slide));
+     all('.scenes img').forEach((img,j)=>img.classList.toggle('show',j===slide));
+     caption.querySelector('h3').textContent=stories[slide][0];
+     caption.querySelector('p').textContent=stories[slide][1];
+   }
+   gallery.forEach((b,i)=>b.onclick=()=>show(i));
+   const area=one('.off');
+   area.ontouchstart=e=>origin=e.touches[0];
+   area.ontouchend=e=>{
+     if(!origin)return;
+     const dx=e.changedTouches[0].clientX-origin.clientX;
+     const dy=e.changedTouches[0].clientY-origin.clientY;
+     if(Math.abs(dx)>Math.max(45,2*Math.abs(dy)))show(slide+(dx<0?1:-1));
+     origin=null;
+   };
+ }
+
  if(matchMedia('(hover:hover) and (pointer:fine)').matches) {
    all('.project .media').forEach(media=>{
      media.onpointermove=e=>{
@@ -124,6 +173,24 @@
    document.addEventListener('visibilitychange',schedule);
    return schedule;
  }
+ // Project the glow onto the actual visible ring after object-fit cropping.
+ const summit=one('.landscape img');
+ let ring=null,meteor=2.1,originX=.8;
+ function measure(){
+   if(!summit || !summit.naturalWidth)return;
+   const image=summit.getBoundingClientRect(),scene=hero.getBoundingClientRect();
+   const width=Math.max(image.width,image.height*2);
+   const [ox,oy]=getComputedStyle(summit).objectPosition.split(' ').map(v=>parseFloat(v)/100);
+   ring={x:image.left-scene.left+(image.width-width)*ox+.738*width,
+         y:image.top-scene.top+(image.height-width/2)*oy+.255*width,
+         radius:.162*width};
+ }
+ if(summit && 'ResizeObserver' in window){
+   summit.addEventListener('load',measure);
+   new ResizeObserver(measure).observe(summit);
+   addEventListener('resize',measure);
+   measure();
+ }
  const stars=Array.from({length:140},()=>[Math.random(),Math.random(),Math.random()]);
  let px=0,py=0,x=0,y=0,t=0;
  hero.addEventListener('pointermove',e=>{
@@ -135,6 +202,42 @@
    if(!dt) return;
    t+=dt;
    x+=(px-x)*dt*3;y+=(py-y)*dt*3;
+   if(ring){
+     const {x:cx,y:cy,radius:r}=ring;
+     ctx.save();
+     ctx.translate(cx,cy);
+     ctx.globalCompositeOperation='lighter';
+     const glow=ctx.createRadialGradient(0,0,.65*r,0,0,1.29*r);
+     glow.addColorStop(0,'#02223900');
+     glow.addColorStop(.55,'#4fbbff');
+     glow.addColorStop(1,'#012b4500');
+     ctx.fillStyle=glow;ctx.globalAlpha=.095+.082*Math.sin(1.25*t);
+     ctx.fillRect(-1.3*r,-1.3*r,2.6*r,2.6*r);
+     // Soft, independently moving banks of mist along the valley.
+     for(let i=0;i<11;i++){
+       ctx.save();
+       ctx.translate((Math.sin(i*3.1+1.8*i+i*i+t*.14)*1.65+.12*x)*r,(.36+.18*Math.sin(i*2.8+t*.25))*r);
+       ctx.scale(r*(.7+.24*Math.sin(i)),r*.097);
+       const vapor=ctx.createRadialGradient(0,0,0,0,0,1);
+       vapor.addColorStop(0,'#86caff');vapor.addColorStop(1,'#86caff00');
+       ctx.globalAlpha=.058;
+       ctx.fillStyle=vapor;ctx.fillRect(-1,-1,2,2);
+       ctx.restore();
+     }
+     ctx.restore();
+   }
+   if(t>meteor){
+     const age=(t-meteor)/.95;
+     if(age>=1){meteor=t+6+Math.random()*9;originX=.58+Math.random()*.41}
+     else{
+       const mx=w*originX-age*145,my=h*.075+age*64;
+       ctx.save();
+       const streak=ctx.createLinearGradient(mx,my,mx+95,my-42);
+       streak.addColorStop(0,'#e0f5ff');streak.addColorStop(1,'#79beff00');
+       ctx.globalAlpha=Math.sin(age*Math.PI)*.84;ctx.strokeStyle=streak;
+       ctx.beginPath();ctx.moveTo(mx,my);ctx.lineTo(mx+95,my-42);ctx.stroke();ctx.restore();
+     }
+   }
    for(const [u,v,z] of stars){
      const sx=u*w+x*45*z,sy=((v+1-t*.006*z%1)%1)*h+y*36*z;
      ctx.fillStyle='rgba(196,231,255,'+((.32+.26*Math.sin(16*v+t*(.4+z)))*z)+')';
@@ -147,6 +250,7 @@
    const y=1-(i+.5)/380,r=Math.sqrt(1-y*y),a=2.39996323*i;
    return [r*Math.cos(a),y,r*Math.sin(a),i%4];
  });
+ const nodes=all(".node");
  let angle=0, pitch=.3, speed=0, active=0, dragging=false, lastX=0;
  const updateGlobe=renderer(canvas,(ctx,w,h,dt)=>{
    if(!dragging){angle+=dt*(.11+speed);speed*=Math.exp(-3*dt)}
@@ -180,14 +284,34 @@
      if(lit && z>.55){ctx.globalAlpha=.11;ctx.beginPath();ctx.arc(x,y,6,0,2*Math.PI);ctx.fill()}
    }
    ctx.globalAlpha=1;
+   const focus=coords[320+active*61];
+   ctx.beginPath();
+   ctx.moveTo(focus[0],focus[1]);
+   for(let i=0;i<4;i++){
+     const az=angle*.4+i*1.57;
+     ctx.lineTo(focus[0]+Math.cos(az)*size*.25,focus[1]+Math.sin(az)*size*.25);
+     ctx.moveTo(focus[0],focus[1]);
+     const dx=3*Math.cos(az),dy=5*Math.sin(az);
+     if(nodes[i])nodes[i].style.translate=dx+'px '+dy+'px';
+   }
+   ctx.strokeStyle='#8ddaff75';ctx.stroke();
+   ctx.shadowBlur=12;ctx.shadowColor='#8ddaff';ctx.fillStyle='#fff';
+   ctx.beginPath();ctx.arc(focus[0],focus[1],4,0,2*Math.PI);ctx.fill();ctx.shadowBlur=0;
  });
  function select(i) {
    active=(i+rows.length)%rows.length;
    rows.forEach((row,index)=>row.open=active===index);
    one('.orbit-controls span').textContent=rows[active].querySelector('summary').lastChild.textContent;
+   nodes.forEach((b,j)=>b.setAttribute('aria-pressed',j===active));
+   if(nodes.length){
+     const dest=rows[active].querySelector('a');
+     const jump=one('#orbit-link');
+     jump.href=dest.href;jump.textContent=dest.textContent.trim()+' ↗';
+   }
    if(!shouldReduce()) speed=2.1;
    updateGlobe();
  }
+ nodes.forEach((button,i)=>button.onclick=()=>select(i));
  rows.forEach((row,i)=>row.querySelector('summary').onclick=e=>{
    e.preventDefault();
    if(row.open) row.open=false;

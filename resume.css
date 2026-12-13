@@ -38,3 +38,6 @@ li{margin-bottom:6px}
  li{margin-bottom:2.5pt}
  .role-head{gap:2pt}
 }
+.resume-page h3 a,.resume-side a{color:var(--ice)}
+.resume-page h3 a:hover,.resume-side a:hover{text-decoration:underline}
+@media (max-width:360px){.small .talk{gap:6px;padding:10px}.small .brand{width:37px}}
