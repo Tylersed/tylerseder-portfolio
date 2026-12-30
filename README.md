@@ -17,7 +17,7 @@ Run `python3 -m http.server 8080` from the repository root and open http://local
 
 ## Version 3
 
-The introduction plays once per browser profile. Use Replay intro in the footer to see it again. Motion preferences are remembered locally. Ambient audio is generated on demand and stops on page hide. The portfolio has no visitor analytics or advertising scripts.
+The editorial homepage opens directly with a lightweight vector contour illustration. Motion preferences are remembered locally. Ambient audio is generated on demand and stops on page hide. The portfolio has no visitor analytics or advertising scripts.
 
 Activity panels load public language totals and up to 100 recent default-branch commits only when selected. They contact GitHub directly without credentials or a referrer, with a 15-minute session cache. The public source links remain available if GitHub rate limits requests. The gallery uses labeled AI illustrations. Case-study screenshots come from the public sample apps.
 
@@ -28,3 +28,7 @@ The browser audit covers desktop and phone layouts. GitHub Actions runs the link
 The homepage features Signal Desk and prioritizes security, identity and CTF work. Case studies include simplified workflow diagrams. Public examples use sample data and have no connection to internal systems.
 
 The downloadable résumé is a compact PDF. After changing résumé content, update `resume.html` and `tools/build-resume.py`, then run `python3 tools/build-resume.py` with ReportLab installed. Review the generated one-page PDF before publishing.
+
+## Editorial theme
+
+The shared warm palette and split homepage layout live in `editorial.css`. The contour illustration is stored in `assets/contour-study.svg`. The social card can be rebuilt with `python3 tools/build-share.py` using Pillow and DejaVu fonts.

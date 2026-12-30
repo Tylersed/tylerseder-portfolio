@@ -57,14 +57,7 @@
    document.addEventListener('pointerleave',()=>ring.className='');
    document.addEventListener('motionchange',()=>ring.className='');
  }
- const premiere=one('#premiere');
- if(!premiere)return;
- one('.replay').onclick=()=>{
-   if(still())return;
-   premiere.showModal();
-   const end=setTimeout(()=>premiere.close(),2060);
-   premiere.addEventListener('close',()=>clearTimeout(end),{once:true});
- };
+ if(!one('#overview-panel'))return;
  one('[data-open]').onclick=()=>one('#overview-panel').showModal();
  const summary=one('#overview-panel');
  summary.addEventListener('click',e=>{
