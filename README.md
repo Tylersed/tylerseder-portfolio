@@ -32,3 +32,9 @@ The downloadable résumé is a compact PDF. After changing résumé content, upd
 ## Editorial theme
 
 The shared warm palette and split homepage layout live in `editorial.css`. The contour illustration is stored in `assets/contour-study.svg`. The social card can be rebuilt with `python3 tools/build-share.py` using Pillow and DejaVu fonts.
+
+## Interactive artwork
+
+The homepage renders a rotating wireframe knot in `hero-motion.js`. Drag it or use the arrow keys to rotate. The motion control pauses the animation and the site respects reduced-motion preferences. A static SVG is available when canvas is unavailable.
+
+Run `python3 tools/build-art.py` to regenerate the original project illustrations and fallback artwork. Run `python3 tools/build-share.py` with Pillow and DejaVu fonts to rebuild the social card.

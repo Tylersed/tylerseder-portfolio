@@ -68,37 +68,7 @@
  list('.milestone').forEach(item=>{
    item.ontoggle=()=>{if(item.open)list('.milestone').forEach(other=>{if(other!==item)other.open=false})};
  });
- // A quiet, slowly shifting chord. No audio is loaded or started until requested.
- const sound=one('.sound');
- let audio=null,mix;
- function stop(){
-   if(!audio)return;
-   const old=audio;
-   mix.gain.setTargetAtTime(0,old.currentTime,.09);
-   audio=null;setTimeout(()=>old.close(),520);
-   sound.setAttribute('aria-pressed','false');sound.querySelector('span').textContent='Sound off';sound.title='Play ambient sound';
- }
- sound.onclick=async()=>{
-   if(audio){stop();return}
-   try{
-     audio=new AudioContext();
-     const ctx=audio;
-     mix=ctx.createGain();mix.gain.value=0;mix.connect(ctx.destination);
-     [110,164.81,220.2,277.18,329.63,493.88].forEach((hz,i)=>{
-       const note=ctx.createOscillator(),gain=ctx.createGain(),swell=ctx.createOscillator(),depth=ctx.createGain();
-       note.frequency.value=hz;gain.gain.value=.16/(1+i*.3);
-       swell.frequency.value=.038+i*.014;depth.gain.value=gain.gain.value*.74;
-       swell.connect(depth).connect(gain.gain);note.connect(gain).connect(mix);
-       swell.start();note.start();
-     });
-     await ctx.resume();
-     if(ctx!==audio)return;
-     mix.gain.setTargetAtTime(.125,ctx.currentTime,.45);
-     sound.setAttribute('aria-pressed','true');sound.querySelector('span').textContent='Sound on';sound.title='Stop ambient sound';
-   }catch{stop();sound.title='Audio unavailable in this browser'}
- };
- window.addEventListener('pagehide',()=>{stop();if(summary.open)summary.close()});
- document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+ window.addEventListener('pagehide',()=>{if(summary.open)summary.close()});
  const repos=list('[data-repo]');
  const status=one('.repo-status');
  const make=(tag,s)=>{const el=document.createElement(tag);el.textContent=s;return el};
