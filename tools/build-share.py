@@ -1,34 +1,29 @@
-"""Create the portfolio social card. Requires Pillow."""
+"""Build the social card with Pillow and DejaVu fonts."""
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFont
-import math
-
-root = Path(__file__).resolve().parents[1]
-scale = 2
-im = Image.new("RGB", (1200*scale, 630*scale), "#f5f1e9")
-d = ImageDraw.Draw(im)
-def box(coords, fill):
-    d.rectangle(tuple(int(v*scale) for v in coords), fill=fill)
-def text(x,y,value,size,font,color):
-    f=ImageFont.truetype(font, size*scale)
-    d.text((x*scale,y*scale),value,font=f,fill=color,stroke_width=0)
-serif="/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf"
-sans="/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
-box((650,0,1200,630),"#29251f")
-for j in range(40,0,-1):
-    rad=j/40
-    points=[]
-    for i in range(181):
-        a=2*math.pi*i/180
-        ripple=1+.075*math.sin(3*a+.5)+.042*math.cos(5*a-1.3)+.026*math.sin(7*a)
-        u=rad*math.cos(a)*ripple
-        v=rad*math.sin(a)*ripple
-        h=142*(1-rad)**1.35*(1+.20*math.cos(a*2)*rad)
-        points.append((int((925+185*u+54*v)*scale),int((340+74*v-h*.85+9*rad*math.sin(a*3))*scale)))
-    d.line(points,fill="#c39465",width=2)
-text(64,72,"ALPHARETTA, GEORGIA",15,sans,"#81502c")
-text(58,186,"Tyler Seder.",76,serif,"#25251f")
-text(64,315,"Cybersecurity · Cloud",23,sans,"#81502c")
-text(64,350,"Technology Architecture",23,sans,"#81502c")
-text(64,535,"tylerseder.com",18,sans,"#514d43")
-im.resize((1200,630),Image.Resampling.LANCZOS).save(root/"assets/share.jpg",quality=92,optimize=True)
+from math import sin,cos,pi,hypot
+from PIL import Image,ImageDraw,ImageFont
+root=Path(__file__).resolve().parents[1]
+S=2
+im=Image.new('RGB',(1200*S,630*S),'#15121d')
+d=ImageDraw.Draw(im)
+def text(x,y,value,size,bold,color):
+ font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans'+('-Bold' if bold else '')+'.ttf',size*S)
+ d.text((x*S,y*S),value,font=font,fill=color)
+for x in range(660,1200,30):d.line((x*S,0,x*S,630*S),fill='#271d33',width=1)
+for y in range(0,630,30):d.line((660*S,y*S,1200*S,y*S),fill='#271d33',width=1)
+def project(t,v):
+ r=1.65+.55*cos(3*t)
+ x,y,z=r*cos(2*t),r*sin(2*t),.55*sin(3*t)
+ x+=.24*cos(v)*cos(2*t);y+=.24*cos(v)*sin(2*t);z+=.24*sin(v)
+ x,z=x*cos(.55)+z*sin(.55),-x*sin(.55)+z*cos(.55)
+ y,z=y*cos(.65)-z*sin(.65),y*sin(.65)+z*cos(.65)
+ k=105/(1-z/10)
+ return ((925+x*k)*S,(315+y*k)*S)
+for j in range(20):
+ pts=[project(2*pi*i/180,2*pi*j/20) for i in range(181)]
+ d.line(pts,fill=['#c8aaff','#a673ff','#ffb49f'][j%3],width=2)
+text(64,76,'CYBERSECURITY & CLOUD',15,True,'#c8aaff')
+text(58,192,'Tyler Seder.',72,True,'#f4efff')
+text(64,310,'Technology Experience Architect',22,False,'#c1b7d0')
+text(64,535,'tylerseder.com',18,False,'#c1b7d0')
+im.resize((1200,630),Image.Resampling.LANCZOS).save(root/'assets/share.jpg',quality=92,optimize=True)

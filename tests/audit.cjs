@@ -49,8 +49,17 @@ async function run(){
   assert.equal(await ui.locator('#overview-panel').isVisible(),true);
   await ui.keyboard.press('Escape');
   assert.equal(await ui.locator('#overview-panel').isVisible(),false);
+  const knot=ui.locator('#knot');
+  await knot.waitFor({state:'visible'});
+  const sample=()=>knot.evaluate(el=>el.toDataURL());
+  const first=await sample();
+  await ui.waitForTimeout(250);
+  assert.notEqual(await sample(),first,'Wireframe should animate');
   const motion=ui.getByRole('button',{name:'Pause motion'});
   await motion.click();
+  const frozen=await sample();
+  await ui.waitForTimeout(200);
+  assert.equal(await sample(),frozen,'Pause should freeze the wireframe');
   await ui.getByRole('button',{name:'Resume motion'}).click();
   await ui.reload();
   assert.equal(await ui.locator('.hero-art').isVisible(),true);

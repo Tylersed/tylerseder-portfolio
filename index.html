@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tyler Seder — Technology Experience Architect</title>
 <meta name="description" content="Georgia-based technology architect working across cybersecurity, infrastructure and internal software. Explore my work and competitive cybersecurity results.">
-<meta name="theme-color" content="#f5f1e9">
+<meta name="theme-color" content="#15121d">
 <link rel="canonical" href="https://tylerseder.com/">
 <meta property="og:title" content="Tyler Seder — Technology Experience Architect">
 <meta property="og:description" content="Georgia-based technology architect working across cybersecurity, infrastructure and internal software. Explore my work and competitive cybersecurity results.">
@@ -15,17 +15,18 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=7">
 
-<script defer src="script.js?v=6"></script>
+<script defer src="script.js?v=7"></script>
+<script defer src="hero-motion.js?v=7"></script>
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Tyler Seder, cybersecurity and cloud portfolio with a copper contour illustration">
+<meta property="og:image:alt" content="Tyler Seder, cybersecurity and cloud portfolio with an animated violet wireframe illustration">
 <meta name="twitter:image" content="https://tylerseder.com/assets/share.jpg">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "@id": "https://tylerseder.com/#tyler", "name": "Tyler Seder", "url": "https://tylerseder.com/", "jobTitle": "Technology Experience Architect", "worksFor": {"@type": "Organization", "name": "Peachtree Town & Country"}, "image": "https://tylerseder.com/assets/tyler-hero-poster.webp", "alumniOf": {"@type": "CollegeOrUniversity", "name": "Lanier Technical College"}, "knowsAbout": ["Cybersecurity", "Networking", "Microsoft 365", "Cloud infrastructure", "Web development"], "sameAs": ["https://github.com/Tylersed", "https://www.linkedin.com/in/tyler-seder-99096a292"]}</script>
-<link rel="stylesheet" href="experience.css?v=6">
-<script src="experience.js?v=6" defer></script>
+<link rel="stylesheet" href="experience.css?v=7">
+<script src="experience.js?v=7" defer></script>
 <link rel="stylesheet" href="portfolio-v5.css">
-<link rel="stylesheet" href="editorial.css?v=6">
+<link rel="stylesheet" href="editorial.css?v=7">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -54,18 +55,22 @@
   <div class="intro">
    <div class="place label"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg> Alpharetta, Georgia <span></span> <time></time></div>
    <h1 id="title">Tyler Seder<span>.</span></h1>
-   <div class="role">Cybersecurity · Cloud · Technology Architecture</div>
-   <p>I lead internal IT and security at Peachtree Town &amp; Country, building identity, infrastructure and software solutions for the people who use them.</p>
+   <div class="role">Cybersecurity &amp; Cloud Engineering</div>
+   <p>Technology Experience Architect focused on identity security, cloud infrastructure and tools that make operations easier.</p>
    <div class="actions"><a class="btn primary" href="#projects">Explore work <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a class="btn" href="resume.html">Résumé <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
   </div>
   <figure class="hero-art">
-   <img src="assets/contour-study.svg" alt="" width="720" height="570" fetchpriority="high">
-   <figcaption><span>Architecture study</span><span>01 / 01</span></figcaption>
+   <div class="knot-stage">
+    <img class="knot-fallback" src="assets/knot-fallback.svg" alt="" width="720" height="570">
+    <canvas id="knot" tabindex="0" role="img" aria-label="Interactive rotating wireframe knot. Drag or use arrow keys to rotate."></canvas>
+    <span class="art-index" aria-hidden="true">TS / 01</span>
+   </div>
+   <figcaption><span>Drag to rotate</span><button class="motion" aria-pressed="false">Pause motion</button></figcaption>
   </figure>
  </div>
  <div class="wrap base">
   <a class="scroll label" href="#highlights">↓ &nbsp; Continue to highlights</a>
-  <div class="social"><button class="sound" aria-label="Ambient sound" aria-pressed="false" title="Play ambient sound"><i></i><i></i><i></i><i></i><i></i><span>Sound off</span></button><button class="motion" aria-pressed="false">Pause motion</button><a href="https://github.com/Tylersed" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.5 11.5 0 0 0-3.64 22.4c.57.1.78-.25.78-.55v-2.13c-3.2.7-3.87-1.35-3.87-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.04-.7.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.02 1.75 2.68 1.24 3.34.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.27-5.24-5.68 0-1.25.45-2.28 1.23-3.08-.12-.3-.53-1.46.11-3.04 0 0 1.01-.32 3.16 1.18a11 11 0 0 1 5.76 0c2.15-1.5 3.16-1.18 3.16-1.18.64 1.58.23 2.74.11 3.04a4.4 4.4 0 0 1 1.19 3.08c0 4.42-2.66 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.13c0 .3.21.66.79.55A11.5 11.5 0 0 0 12 .8"/></svg></a>
+  <div class="social"><a href="https://github.com/Tylersed" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.5 11.5 0 0 0-3.64 22.4c.57.1.78-.25.78-.55v-2.13c-3.2.7-3.87-1.35-3.87-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.04-.7.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.02 1.75 2.68 1.24 3.34.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.27-5.24-5.68 0-1.25.45-2.28 1.23-3.08-.12-.3-.53-1.46.11-3.04 0 0 1.01-.32 3.16 1.18a11 11 0 0 1 5.76 0c2.15-1.5 3.16-1.18 3.16-1.18.64 1.58.23 2.74.11 3.04a4.4 4.4 0 0 1 1.19 3.08c0 4.42-2.66 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.13c0 .3.21.66.79.55A11.5 11.5 0 0 0 12 .8"/></svg></a>
   <a href="https://www.linkedin.com/in/tyler-seder-99096a292" aria-label="LinkedIn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2ZM5 9h3v10H5zM8.4 5.9a1.9 1.9 0 1 0-3.8 0 1.9 1.9 0 0 0 3.8 0ZM10.5 9h3v1.4c.5-.9 1.5-1.7 3-1.7 3 0 3.6 2 3.6 4.7V19H17v-5.3c0-1.6 0-2.5-1.6-2.5s-1.9 1.3-1.9 2.5V19h-3.1z"/></svg></a>
   <a href="mailto:tylerseder12@gmail.com" aria-label="Email Tyler"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20v14H2zM2 5l10 8 10-8"/></svg></a></div>
  </div>
@@ -95,27 +100,27 @@
  <div class="projects"><article class="project reveal" id="security-lab">
 <a class="story-link" href="projects/security-lab.html">
 <div class="project-title"><div><span class="label">Cybersecurity · Python</span><h3>Security &amp; Automation Lab</h3></div><span class="arrow"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span></div>
-<div class="media scene-4"><img loading="lazy" src="assets/art-2.webp" width="764" height="508" alt=""></div></a>
+<div class="media cover"><img loading="lazy" src="assets/covers/security-lab.svg" width="720" height="570" alt=""></div></a>
 <p>I built a simulator for investigating alerts, reviewing logs and keeping a clear record of incident decisions.</p><a class="link demo-link" href="projects/security-lab.html#demo">Triage an alert <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a></article><article class="project reveal" id="microsoft-365">
 <a class="story-link" href="projects/microsoft-365.html">
 <div class="project-title"><div><span class="label">Identity · Cloud</span><h3>Microsoft 365 Operations</h3></div><span class="arrow"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span></div>
-<div class="media scene-2"><img loading="lazy" src="assets/art-0.webp" width="764" height="508" alt=""></div></a>
+<div class="media cover"><img loading="lazy" src="assets/covers/microsoft-365.svg" width="720" height="570" alt=""></div></a>
 <p>I manage the accounts, shared calendars and email people rely on from their first day through their last.</p><a class="link demo-link" href="projects/microsoft-365.html#demo">Explore access <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a></article><article class="project reveal" id="ctf">
 <a class="story-link" href="projects/cyber-apocalypse-2026.html">
 <div class="project-title"><div><span class="label">Hack The Box · Cyber Apocalypse 2026</span><h3>The Salt Crown</h3></div><span class="arrow"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span></div>
-<div class="media scene-5"><img loading="lazy" src="assets/art-3.webp" width="764" height="508" alt=""></div></a>
+<div class="media cover"><img loading="lazy" src="assets/covers/cyber-apocalypse-2026.svg" width="720" height="570" alt=""></div></a>
 <p>I captained a two-person team in my first capture the flag competition. We placed 192nd out of 6,743 teams, in the top 3% worldwide.</p><a class="link demo-link" href="projects/cyber-apocalypse-2026.html#demo">See the results <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a></article><article class="project reveal" id="booking-desk">
 <a class="story-link" href="projects/booking-desk.html">
 <div class="project-title"><div><span class="label">Product design · Development</span><h3>Peachtree Booking Desk</h3></div><span class="arrow"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span></div>
-<div class="media scene-0"><div class="device m0" aria-hidden="true"><div class="screen"><div class="mock-bar">◈　 BOOKING DESK <span>Rooms　　 Training　　 ☰</span></div><div class="mock-title">September 2026 <small>‹　 ›</small></div><div class="calendar"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span></span><span></span><span>1</span><span>2</span><span>3<em>Sales meeting</em></span><span>4</span><span>5</span><span>6</span><span>7<em>Onboarding</em></span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15<em>Workshop</em></span><span>16</span><span>17<em>Team lunch</em></span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24<em>Training</em></span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span></span><span></span><span></span></div></div></div></div></a>
+<div class="media cover"><img loading="lazy" src="assets/covers/booking-desk.svg" width="720" height="570" alt=""></div></a>
 <p>Staff can publish training, track attendance and manage a waitlist. Advisors can see what’s open and reserve a seat.</p><a class="link demo-link" href="projects/booking-desk.html#demo">Try the calendar <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a></article><article class="project reveal" id="infrastructure">
 <a class="story-link" href="projects/infrastructure.html">
 <div class="project-title"><div><span class="label">Networking · Resilience</span><h3>Office Infrastructure</h3></div><span class="arrow"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span></div>
-<div class="media scene-3"><img loading="lazy" src="assets/art-1.webp" width="764" height="508" alt=""></div></a>
+<div class="media cover"><img loading="lazy" src="assets/covers/infrastructure.svg" width="720" height="570" alt=""></div></a>
 <p>I coordinate internet providers, wireless access and failover so the office can stay connected through an outage.</p><a class="link demo-link" href="projects/infrastructure.html#demo">Test failover <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a></article><article class="project reveal" id="peachtree-portal">
 <a class="story-link" href="projects/peachtree-portal.html">
 <div class="project-title"><div><span class="label">Internal platform · UX</span><h3>My Peachtree Portal</h3></div><span class="arrow"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span></div>
-<div class="media scene-1"><div class="device m1" aria-hidden="true"><div class="screen"><div class="mock-bar">PTC　 |　 ADVISOR PORTAL <span>Directory　　 Support　　 ☰</span></div><div class="welcome">Good morning.<small>Find a resource or get in touch with your team.</small></div><div class="tiles"><span><b>▤</b>Agreements</span><span><b>◈</b>Brokerage</span><span><b>◇</b>Marketing</span><span><b>◷</b>Training</span><span><b>◫</b>Directory</span><span><b>✧</b>Support</span></div></div></div></div></a>
+<div class="media cover"><img loading="lazy" src="assets/covers/peachtree-portal.svg" width="720" height="570" alt=""></div></a>
 <p>A single starting point for advisors to find a contract, reach a colleague or get help from their phone.</p><a class="link demo-link" href="projects/peachtree-portal.html#demo">Search the portal <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a></article></div>
 </section>
 <section id="code" class="wrap chapter" aria-labelledby="code-title">
@@ -165,5 +170,5 @@
  <div class="end"><a class="brand" href="#overview" aria-label="Tyler Seder home"><svg aria-hidden="true" viewBox="0 0 79 40" fill="currentColor"><path d="M4 2H44L36 10H26L19 38H9L16 10H0Z M48 2H79L71 10H51L45 16H67L69 21L52 38H21L29 30H49L55 24H33L31 19Z"/></svg></a><div class="social"><a href="https://github.com/Tylersed" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.5 11.5 0 0 0-3.64 22.4c.57.1.78-.25.78-.55v-2.13c-3.2.7-3.87-1.35-3.87-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.02 1.75 2.68 1.24 3.34.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.27-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.16 1.18a11 11 0 0 1 5.76 0C17.08 5.28 18.04 5.6 18.04 5.6c.63 1.58.23 2.75.11 3.04a4.44 4.44 0 0 1 1.19 3.08c0 4.42-2.7 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.13c0 .3.21.66.79.55A11.5 11.5 0 0 0 12 .8"/></svg></a>
 <a href="https://www.linkedin.com/in/tyler-seder-99096a292" aria-label="LinkedIn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2ZM5 9h3v10H5zM8.4 5.9a1.9 1.9 0 1 1-3.8 0 1.9 1.9 0 0 1 3.8 0ZM10.5 9h3v1.4c.5-.9 1.5-1.7 3-1.7 3 0 3.6 2 3.6 4.7V19H17v-5c0-1.1 0-2.5-1.6-2.5s-1.8 1.2-1.8 2.5v5h-3.1z"/></svg></a>
 <a href="mailto:tylerseder12@gmail.com" aria-label="Email Tyler"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20v14H2zM2 5l10 8L22 5"/></svg></a></div><a href="#overview" class="link">Back to top <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18m-8-8 8 8 8-8"/></svg></a></div>
-<div class="credit">© 2026 Tyler Seder · Project previews use sample data. Landscape, technology and gallery artwork generated with AI.</div>
+<div class="credit">© 2026 Tyler Seder · Project previews use sample data. Project illustrations and demonstrations use sample data.</div>
 </footer></body></html>
