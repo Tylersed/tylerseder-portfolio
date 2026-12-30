@@ -22,3 +22,9 @@ The introduction plays once per browser profile. Use Replay intro in the footer 
 Activity panels load public language totals and up to 100 recent default-branch commits only when selected. They contact GitHub directly without credentials or a referrer, with a 15-minute session cache. The public source links remain available if GitHub rate limits requests. The gallery uses labeled AI illustrations. Case-study screenshots come from the public sample apps.
 
 The browser audit covers desktop and phone layouts. GitHub Actions runs the link checker, component suite and headless browser audit on pull requests, pushes to main and successful Pages deployments. The deployment check compares the served HTML to the commit. Review the Actions summary for page load measurements and axe results.
+
+## Cybersecurity portfolio refresh
+
+The homepage features Signal Desk and prioritizes security, identity and CTF work. Case studies include simplified workflow diagrams. Public examples use sample data and have no connection to internal systems.
+
+The downloadable résumé is a compact PDF. After changing résumé content, update `resume.html` and `tools/build-resume.py`, then run `python3 tools/build-resume.py` with ReportLab installed. Review the generated one-page PDF before publishing.
