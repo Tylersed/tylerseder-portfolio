@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 c = canvas.Canvas(str(ROOT / "Tyler-Seder-Resume.pdf"), pagesize=letter)
 c.setTitle("Tyler Seder | Cybersecurity and Technology Architecture")
 c.setAuthor("Tyler Seder")
-ink, muted, accent = "#172637", "#35495b", "#155775"
+ink, muted, accent = "#25251f", "#514d43", "#81502c"
 width = 516
 y = 748
 
@@ -34,7 +34,7 @@ def paragraph(text, size=10, indent=0):
 def section(title):
     global y
     y -= 9
-    c.setStrokeColor(HexColor("#bac9d3"))
+    c.setStrokeColor(HexColor("#c8b8a4"))
     c.line(48,y,564,y)
     y -= 17
     line(title.upper(), 10, "Helvetica-Bold", accent)

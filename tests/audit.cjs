@@ -27,7 +27,7 @@ async function run(){
     });
     if(stats[0]>width+1)failures.push(f+' overflows '+width);
     if(stats[3]>1500)failures.push(f+' loads over 1.5 MB');
-    if(f==='index.html')assert.equal(await page.locator('#premiere').isVisible(),false);
+    if(f==='index.html'){assert.equal(await page.locator('.hero-art').isVisible(),true);assert.equal(await page.locator('#premiere').count(),0);}
     if(f==='index.html' && width===390)await page.getByRole('button',{name:'Menu',exact:true}).click();
     await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
     const bad=await page.evaluate(async()=> (await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.map(v=>({id:v.id,level:v.impact,nodes:v.nodes.slice(0,4).map(n=>n.target)})));
@@ -44,18 +44,16 @@ async function run(){
   ui.setDefaultTimeout(6000);
   ui.on('pageerror',e=>failures.push(e.message));
   await ui.goto(base+'?check='+process.env.GITHUB_SHA);
-  const intro=ui.locator('#premiere');
-  await intro.waitFor({state:'visible'});
-  await ui.keyboard.press('Escape');
-  assert.equal(await intro.isVisible(),false);
-  await ui.reload();
-  assert.equal(await intro.isVisible(),false);
+  assert.equal(await ui.locator('.hero-art').isVisible(),true);
   await ui.getByRole('button',{name:'Quick overview'}).click();
   assert.equal(await ui.locator('#overview-panel').isVisible(),true);
   await ui.keyboard.press('Escape');
-  await ui.locator('.replay').click();
-  await intro.waitFor({state:'visible'});
-  await intro.waitFor({state:'hidden'});
+  assert.equal(await ui.locator('#overview-panel').isVisible(),false);
+  const motion=ui.getByRole('button',{name:'Pause motion'});
+  await motion.click();
+  await ui.getByRole('button',{name:'Resume motion'}).click();
+  await ui.reload();
+  assert.equal(await ui.locator('.hero-art').isVisible(),true);
   await ui.emulateMedia({reducedMotion:'reduce'});
   for(const [width,height] of [[320,650],[390,844],[768,1024],[820,1180],[844,390],[1024,768],[1440,900]]){
     await ui.setViewportSize({width,height});
@@ -73,7 +71,7 @@ async function run(){
   await ui.locator('.repo-actions button').first().click();
   await ui.getByText('Sample revision').waitFor();
   await visit.close();
-  report.push('','Passed first visit, skip, replay, repeat visit, keyboard dialog, timeline, globe and GitHub response tests.');
+  report.push('','Passed editorial homepage, motion controls, keyboard dialog, timeline, globe and GitHub response tests.');
   const lab=await browser.newPage({viewport:{width:375,height:812}});
   await lab.goto(base+'labs/index.html');
   for(const choice of [0,2,1,2,0,1]){
