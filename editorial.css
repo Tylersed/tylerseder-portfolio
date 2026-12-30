@@ -138,3 +138,5 @@ input{background:var(--paper);color:var(--ink);border-color:var(--line)}
 }
 #top .brand:after{display:none}
 .welcome{filter:grayscale(1) sepia(.3)}
+
+.credit{color:var(--body)}
