@@ -1,0 +1,49 @@
+/* Shared presentation for the cybersecurity portfolio. */
+.intro .role{max-width:32rem;font-size:clamp(20px,2.05vw,34px)}
+.intro p{max-width:29em}
+.spotlight{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(30px,5vw,90px);align-items:center;padding:clamp(64px,7vw,120px) 0;border-bottom:1px solid var(--line)}
+.spot-copy h2{font-size:clamp(48px,5.3vw,90px)}
+.spot-copy p{font-size:clamp(17px,1.4vw,23px);margin-top:20px;max-width:44ch}
+.spot-tags{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 26px}
+.spot-tags span{border:1px solid var(--line);border-radius:20px;padding:6px 12px;font:12px/1.4 var(--mono);color:var(--ice)}
+.spot-copy .actions{flex-wrap:wrap}
+.spot-visual{display:block;position:relative;padding:clamp(12px,2vw,32px);border:1px solid #8cd6ff38;border-radius:20px;background:radial-gradient(ellipse at 90% 0%,#17384e,#08121b 70%);box-shadow:0 20px 70px #0004}
+.spot-visual img{width:100%;height:auto;border:1px solid var(--line);border-radius:9px}
+.spot-caption{display:block;margin-top:14px;color:var(--ice);font:12px/1.5 var(--mono);letter-spacing:.04em}
+.spot-visual:hover{border-color:var(--ice)}
+#projects{padding-top:clamp(60px,6vw,105px)}
+.project{padding-bottom:18px;border-bottom:1px solid var(--line)}
+.project .media{border:1px solid var(--line)}
+.flow-section{border-top:1px solid var(--line);padding:clamp(34px,4vw,70px) 0}
+.flow-section h2{font-size:clamp(32px,3.6vw,60px)}
+.flow-steps{padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:26px 0 18px}
+.flow-steps li{position:relative;border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,#102334,#071018);padding:20px;display:grid;gap:12px}
+.flow-steps li span{font:12px var(--mono);color:var(--ice)}
+.flow-steps strong{font-size:clamp(16px,1.4vw,22px);font-weight:500}
+.flow-section p{max-width:70ch}
+.resume-page .summary{max-width:65ch}
+@media(max-width:800px){
+ .spotlight{grid-template-columns:1fr}
+ .spot-visual{max-width:680px}
+ .intro .role{font-size:clamp(19px,4.5vw,30px)}
+}
+@media(max-width:600px){
+ .flow-steps{grid-template-columns:1fr;gap:8px}
+ .flow-steps li{grid-template-columns:30px 1fr;align-items:center;padding:14px}
+ .spot-copy .actions{gap:16px}
+ .spot-copy .btn{font-size:14px;padding:0 18px}
+}
+@media(prefers-reduced-motion:reduce){
+ .spot-visual,.flow-steps li{transition:none}
+}
+.desk-preview{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#07121c;container-type:inline-size}
+.preview-bar{display:flex;justify-content:space-between;gap:8px;padding:14px 18px;border-bottom:1px solid var(--line);color:var(--ice);font:600 clamp(9px,2cqw,13px)/1.4 var(--mono)}
+.preview-body{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(10px,2vw,30px);padding:clamp(14px,2.2vw,32px)}
+.preview-queue,.preview-evidence{display:grid;align-content:start;gap:9px;min-width:0}
+.preview-body small{color:var(--ice);font:clamp(9px,2cqw,12px)/1.4 var(--mono)}
+.preview-queue b,.preview-queue span,.preview-evidence span,.preview-evidence em{border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:clamp(10px,2.4cqw,15px);font-style:normal}
+.preview-queue b{background:#193b53;border-color:#5485a5;color:#eaf7ff}
+.preview-queue span,.preview-evidence span{color:var(--body)}
+.preview-evidence strong{font-size:clamp(15px,3.4cqw,25px);line-height:1.2}
+.preview-evidence em{color:var(--ice);text-align:center}
+@media(max-width:420px){.preview-body{grid-template-columns:1fr}.preview-queue span{display:none}}

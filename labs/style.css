@@ -1,6 +1,6 @@
 *{box-sizing:border-box}
-:root{color-scheme:dark;--mint:#72f4cc;--line:#283745;--dim:#afbecc}
-body{margin:auto;width:min(1150px,92%);min-height:100vh;color:#edf6ff;background:radial-gradient(ellipse at 85% 0,#103136,transparent 48%),#080e16;font:16px/1.55 system-ui}
+:root{color-scheme:dark;--mint:#91d7ff;--line:#283745;--dim:#afbecc}
+body{margin:auto;width:min(1150px,92%);min-height:100vh;color:#edf6ff;background:radial-gradient(ellipse at 85% 0,#102b40,transparent 48%),#080e16;font:16px/1.55 system-ui}
 header,footer,nav,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 header,footer{padding:24px 0;font-size:14px}
 footer{margin-top:48px;color:var(--dim);border-top:1px solid var(--line)}
@@ -16,8 +16,8 @@ section,aside{background:#101b27;border:1px solid var(--line);border-radius:18px
 .grid{display:grid;grid-template-columns:34% 1fr;gap:18px;margin-top:24px}
 button,input,textarea{border-radius:9px;padding:12px;background:#19293a;color:inherit;border:1px solid #385065;font:inherit;max-width:100%}
 button,summary{cursor:pointer}
-button:hover,[aria-pressed=true]{border-color:var(--mint);background:#163639}
-button.primary{color:#071d1b;background:var(--mint);font-weight:bold}
+button:hover,[aria-pressed=true]{border-color:var(--mint);background:#132d43}
+button.primary{color:#061826;background:var(--mint);font-weight:bold}
 aside button{display:block;width:100%;text-align:left;margin-top:10px}
 textarea{width:100%;background:#09121c;font:14px/1.65 monospace;resize:vertical;margin:10px 0}
 article{padding:15px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
@@ -27,3 +27,8 @@ meter{width:100%;height:14px;accent-color:var(--mint)}
 #result:empty{display:none}
 #result{margin-top:20px}
 @media(max-width:750px){.grid{grid-template-columns:1fr}nav a{padding:14px 5px;font-size:13px}nav{justify-content:space-between}nav a{word-spacing:-3px}header span{font-size:10px}}
+
+header{border-bottom:1px solid var(--line)}
+#home{font-weight:650;color:var(--mint)}
+nav a[aria-current]{color:var(--mint);border-color:var(--mint)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
